@@ -1,0 +1,51 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Colombia • Income inequality</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#102f39;font:16px/1.5 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:32px 5%}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,.label{font:bold 12px monospace;letter-spacing:1.4px;text-transform:uppercase}header{border-bottom:1px solid #bccbc6;padding-bottom:18px}i{display:inline-block;width:31px;height:20px;background:linear-gradient(#f9c536 50%,#185399 50% 75%,#ce4340 75%);vertical-align:middle;margin-right:12px}h1{font:normal clamp(38px,5vw,64px)/1.08 Georgia;margin:30px 0 12px;letter-spacing:-.04em}p{margin:6px 0 22px;max-width:760px;color:#405b61}section{background:#fffefa;border:1px solid #d7ded8;border-radius:20px;overflow:hidden}.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#103742;color:white}.stats article{padding:20px 7%;border-right:1px solid #36565d}.stats strong{display:block;font:normal 46px Georgia;color:#ffd16a;margin:5px 0}.stats small{color:#d3e5e4}.panel{padding:24px}h2{font-size:19px;margin:0}button,summary{cursor:pointer;color:inherit;font:600 14px system-ui}button{border:1px solid #ccd9d5;border-radius:24px;background:transparent;padding:8px 14px}button[aria-pressed=true],button:hover{background:#106961;color:white}svg{display:block;width:100%;touch-action:pan-y;outline-offset:3px}#plot{position:relative;margin:12px 0}#tip{position:absolute;pointer-events:none;background:#103742;color:white;padding:7px 12px;border-radius:8px;font-size:13px;top:0}small,footer,.note{font-size:14px;color:#4d666b}.key{display:inline-block;width:12px;height:12px;background:#eeeae0;margin-right:6px}.note{border-top:1px solid #ddd;padding-top:16px}details{margin:20px 0;background:white;border-radius:14px;padding:18px}summary{font-size:16px}table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px;border-bottom:1px solid #eee}td:first-child,th:first-child{text-align:left}a{color:#09695e}footer{margin:24px 0}
+@media(max-width:640px){main{padding:18px 3%}.panel{padding:15px}.stats article{padding:14px 8px}.stats strong{font-size:32px}.stats small,.label{font-size:11px;letter-spacing:0}.stats small{display:block}header{font-size:10px}button{padding:7px 10px}body{font-size:15px}th,td{font-size:13px}}
+</style>
+<main><header><span><i></i>Colombia</span><span>1996 – 2025 · <a href="teaching-materials.html">Teaching materials</a></span></header>
+<h1>Income inequality in Colombia</h1>
+<p>Colombia’s Gini index fell from 56.8 in 1996 to 50.9 in 2017, its lowest recorded level in this period. By 2024, it had climbed back to 54.4.</p>
+<section><div class=stats><article><div class=label>Latest · 2024</div><strong>54.4</strong><small>Gini index</small></article><article><div class=label>Since 1996</div><strong>−2.4</strong><small>Gini points</small></article><article><div class=label>Since 2017</div><strong>+3.5</strong><small>Gini points</small></article></div>
+<div class=panel><div class=row><h2>Gini index by year</h2><div id=period><button aria-pressed=true>All years</button> <button aria-pressed=false>2008–25</button> <button aria-pressed=false>2015–25</button></div></div>
+<small>Higher values mean more inequality. The scale runs from 0 (perfect equality) to 100 (maximum inequality).</small>
+<div id=plot><svg tabindex=0 role=img aria-label="Annual Gini index. Use left and right arrow keys to explore years. Full data below."></svg><div id=tip hidden aria-live=polite></div></div>
+<div class="row note"><span><span class=key></span>Shaded years have no data</span><span id=coverage></span></div></div></section>
+<details><summary>Explore all 30 years</summary><div class=row style="margin:16px 0"><small>Annual changes require values for both consecutive years.</small><button id=download>Download CSV ↓</button></div><table><thead><tr><th>Year</th><th>Gini index</th><th>Annual change (points)</th></tr></thead><tbody></tbody></table></details>
+<footer><span>Source · <a href="https://data.worldbank.org/indicator/SI.POV.GINI?locations=CO">World Bank, World Development Indicators</a> · SI.POV.GINI</span><span>Missing values were left blank.</span></footer></main>
+<script>
+const data=[56.8, null, null, 58.5, 58.4, 57.3, 56, 53.6, 55, 53.9, null, null, 55, 54.1, 54.4, 53.3, 53.6, 53.5, 53.6, 52, 51.7, 50.9, 51.6, 52.5, 54.4, 55.1, 54.8, 54.6, 54.4, null], $=s=>document.querySelector(s),svg=$('svg'),tip=$('#tip'),v=y=>data[y-1996],fmt=n=>n==null?'No data':n.toFixed(1)
+let start=1996,w,x,step,current=2024
+function draw(){
+tip.hidden=true
+w=$('#plot').clientWidth
+step=(w-48)/(2026-start);x=y=>36+(y-start+.5)*step
+const Y=n=>42+(59-n)*24
+let a='',path='',labels=[1999,2017,2024].filter(y=>y>=start)
+svg.setAttribute('viewBox','0 0 '+w+' 300')
+function label(xx,yy,t,c='#526970',anchor='middle',size=12){a+='<text x="'+xx+'" y="'+yy+'" fill="'+c+'" text-anchor="'+anchor+'" font-size="'+size+'">'+t+'</text>'}
+for(let y=start;y<=2025;y++)if(v(y)==null)a+='<rect x="'+(x(y)-step/2)+'" y="18" width="'+(step+.1)+'" height="240" fill="#eeeae0"/>'
+for(let n=50;n<=60;n+=2){label(24,Y(n)+4,n);a+='<path d="M36 '+Y(n)+'H'+(w-12)+'" stroke="#d8e1dc"/>'}
+let interval=Math.ceil(51/step)
+for(let y=start;y<=2025;y++){
+if((y-start)%interval===0&&x(2025)-x(y)>46||y===2025)label(Math.min(w-20,x(y)),282,y)
+if(v(y)!=null)path+=(v(y-1)==null||y===start?'M':'L')+x(y)+' '+Y(v(y))
+}
+a+='<path d="'+path+'" stroke="#08796e" stroke-width="3" fill="none" stroke-linejoin="round"/>'
+for(let y=start;y<=2025;y++)if(v(y)!=null){
+let hi=labels.includes(y),c=hi?'#b94a25':'#08796e'
+a+='<circle cx="'+x(y)+'" cy="'+Y(v(y))+'" r="'+(hi?5:3.5)+'" fill="'+c+'" stroke="white"/>'
+if(hi)label(x(y),Y(v(y))+(y===2017?23:-13),fmt(v(y)),c,y===2024?'end':'middle',14)
+}
+svg.innerHTML=a+'<path id="cursor" stroke="#103742" stroke-dasharray="3 4" visibility="hidden"/>'
+$('#coverage').textContent=data.slice(start-1996).filter(n=>n!=null).length+' of '+(2026-start)+' years reported'
+}
+function show(y){current=Math.max(start,Math.min(2025,y));let xx=x(current);$('#cursor').setAttribute('d','M'+xx+' 18V258');$('#cursor').setAttribute('visibility','visible');tip.textContent=current+' · '+fmt(v(current));tip.hidden=false;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,xx-tip.offsetWidth/2))+'px'}
+svg.onpointermove=svg.onpointerdown=e=>show(start+Math.floor((e.clientX-svg.getBoundingClientRect().left-36)/step))
+svg.onpointerleave=svg.onblur=()=>{tip.hidden=true;$('#cursor').setAttribute('visibility','hidden')}
+svg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(current+(e.key==='ArrowLeft'?-1:1))}}
+document.querySelectorAll('#period button').forEach((b,i)=>b.onclick=()=>{$('[aria-pressed=true]').setAttribute('aria-pressed',false);b.setAttribute('aria-pressed',true);start=[1996,2008,2015][i];current=2024;draw()})
+$('tbody').innerHTML=data.map((n,i)=>'<tr><td>'+(1996+i)+'</td><td>'+fmt(n)+'</td><td>'+(n==null||data[i-1]==null?'—':(n>data[i-1]?'+':'')+(n-data[i-1]).toFixed(1))+'</td></tr>').join('')
+$('#download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Year,Gini index\n'+data.map((n,i)=>(1996+i)+','+(n??'')).join('\n')],{type:'text/csv'}));a.download='Colombia_Gini.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+window.onresize=draw;draw()
+</script></html>
